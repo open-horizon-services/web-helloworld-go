@@ -1,5 +1,7 @@
 # web-helloworld-go
 
+![license](https://img.shields.io/github/license/open-horizon-services/web-helloworld-go) ![architecture](https://img.shields.io/badge/architecture-x86-green) ![Contributors](https://img.shields.io/github/contributors/open-horizon-services/web-helloworld-go.svg)
+
 Extremely simple HTTP server (written in Go) that responds on port 8000 with a hello message. The docker container is built using the "multi-stage build process, with the second build stage being `FROM scratch` (a completely empty file system with no Linux distro). For details on how to do that, see the Dockerfile.
 
 I think this will build on many hardware architectures. :-)  I tested in on a Raspberry Pi 3B (arm32v7) and the image size ended up being 5.5MB. If I had based it on the small `alpine` distro instead, that would have almost doubled the container image size).
@@ -14,7 +16,7 @@ NOTE: Export the "ARCH" environment variable to set a non-default value for the 
 
 **Management Hub:** [Install the Open Horizon Management Hub](https://open-horizon.github.io/quick-start) or have access to an existing hub in order to publish this service and register your edge node.  You may also choose to use a downstream commercial distribution based on Open Horizon, such as IBM's Edge Application Manager.  If you'd like to use the Open Horizon community hub, you may [apply for a temporary account](https://wiki.lfedge.org/display/LE/Open+Horizon+Management+Hub+Developer+Instance) and have credentials sent to you.
 
-**Edge Node:** You will need an x86 computer running Linux or macOS, or a Raspberry Pi computer (arm64) running Raspberry Pi OS or Ubuntu to install and use Home Assistant deployed by Open Horizon.  You will need to install the Open Horizon agent software, anax, on the edge node and register it with a hub.
+**Edge Node:** You will need an x86 computer running Linux or macOS, or a Raspberry Pi computer (arm64) running Raspberry Pi OS or Ubuntu to install and use web-helloworld-go deployed by Open Horizon.  You will need to install the Open Horizon agent software, anax, on the edge node and register it with a hub.
 
 **Optional utilities to install:**  With `brew` on macOS (you may need to install _that_ as well), `apt-get` on Ubuntu or Raspberry Pi OS, `yum` on Fedora, install `gcc`, `make`, `git`, `jq`, `curl`, `net-tools`, `watch`.  Not all of those may exist on all platforms, and some may already be installed.  But reflexively installing those has proven helpful in having the right tools available when you need them.
 
@@ -126,3 +128,12 @@ The Makefile includes several targets to assist you in inspecting what is happen
 * `agent-stop` - unregister your agent with the hub, halting all agreements and stopping containers
 * `deploy-check` - confirm that a registered agent is compatible with the service and deployment
 * `log` - check the agent event logs
+
+### Authors
+
+* [Troy Fine](https://github.com/t-fine)
+* [John Walicki](https://github.com/johnwalicki)
+
+___
+
+Enjoy!  Give us [feedback](https://github.com/open-horizon-services/web-helloworld-go/issues) if you have suggestions on how to improve this tutorial.
